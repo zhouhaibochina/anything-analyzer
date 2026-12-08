@@ -8,10 +8,7 @@ files:
   - '!electron.vite.config.*'
   - '!{.eslintignore,.eslintrc.cjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
   - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
-  # 开发期 agent 配置不进安装包（发布用的技能库由下方 extraResources 分发）
   - '!.agents/*'
-# 内置技能库（reverse-skill 精选子集）：随安装包分发到 <app>/resources/skills/，
-# 运行时由 src/main/ai/skill-tools.ts 的 getSkillLibraryRoot() 读取。
 extraResources:
   - from: resources/skills
     to: skills
@@ -42,4 +39,22 @@ mac:
 linux:
   target:
     - AppImage
+    - deb
+  category: Development
+  synopsis: Universal web protocol analyzer
   artifactName: "Anything-Analyzer-${version}.${ext}"
+  maintainer: "zhouhaibochina <zhouhaibochina@users.noreply.github.com>"
+deb:
+  artifactName: "Anything-Analyzer-${version}-${arch}.deb"
+  priority: optional
+  compression: xz
+  depends:
+    - libgtk-3-0 | libgtk-3-0t64
+    - libnotify4 | libnotify4t64
+    - libnss3
+    - libxss1 | libxss1t64
+    - libxtst6 | libxtst6t64
+    - xdg-utils
+    - libatspi2.0-0 | libatspi2.0-0t64
+    - libuuid1
+    - libsecret-1-0
